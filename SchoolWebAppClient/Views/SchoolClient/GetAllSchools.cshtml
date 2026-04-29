@@ -1,0 +1,56 @@
+@model IEnumerable<SchoolWebAppClient.Models.SchoolClient>
+
+@{
+    ViewData["Title"] = "Liste des Écoles";
+}
+
+<h2>Liste des Écoles</h2>
+
+<p>
+    <a asp-action="CreateSchool" class="btn btn-primary">Ajouter une École</a>
+    <form asp-action="GetSchoolByName" method="get" class="d-inline ms-2">
+        <input type="text" name="name" placeholder="Rechercher par nom..." class="form-control d-inline w-auto" />
+        <button type="submit" class="btn btn-secondary">Rechercher</button>
+    </form>
+</p>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Id</th>
+            <th>Nom</th>
+            <th>Sections</th>
+            <th>Directeur</th>
+            <th>Notation</th>
+            <th>Site Web</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var school in Model)
+        {
+            <tr>
+                <td>@school.Id</td>
+                <td>@school.Name</td>
+                <td>@school.Sections</td>
+                <td>@school.Director</td>
+                <td>@school.Rating</td>
+                <td>
+                    @if (school.WebSite != null)
+                    {
+                        <a href="@school.WebSite" target="_blank">@school.WebSite</a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">—</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="GetSchoolById" asp-route-id="@school.Id" class="btn btn-sm btn-info">Détails</a>
+                    <a asp-action="EditSchool" asp-route-id="@school.Id" class="btn btn-sm btn-warning">Modifier</a>
+                    <a asp-action="DeleteSchool" asp-route-id="@school.Id" class="btn btn-sm btn-danger">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

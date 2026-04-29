@@ -1,0 +1,30 @@
+@model IEnumerable<SchoolWebAppClient.Models.SchoolClient>
+
+@{
+    ViewData["Title"] = "Résultats de recherche";
+}
+
+<h2>Résultats de recherche</h2>
+
+<p><a asp-action="GetAllSchools" class="btn btn-secondary">Retour à la liste</a></p>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Id</th><th>Nom</th><th>Sections</th><th>Directeur</th><th>Notation</th><th>Site Web</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var school in Model)
+        {
+            <tr>
+                <td>@school.Id</td>
+                <td>@school.Name</td>
+                <td>@school.Sections</td>
+                <td>@school.Director</td>
+                <td>@school.Rating</td>
+                <td>@(school.WebSite ?? "—")</td>
+            </tr>
+        }
+    </tbody>
+</table>

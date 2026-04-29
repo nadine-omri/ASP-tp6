@@ -1,0 +1,26 @@
+@model SchoolWebAppClient.Models.SchoolClient
+
+@{
+    ViewData["Title"] = "Supprimer une École";
+}
+
+<h2>Confirmer la suppression</h2>
+
+<p class="text-danger">Êtes-vous sûr de vouloir supprimer cette école ?</p>
+
+<dl class="row">
+    <dt class="col-sm-3">Id</dt>
+    <dd class="col-sm-9">@Model.Id</dd>
+    <dt class="col-sm-3">Nom</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+    <dt class="col-sm-3">Directeur</dt>
+    <dd class="col-sm-9">@Model.Director</dd>
+    <dt class="col-sm-3">Notation</dt>
+    <dd class="col-sm-9">@Model.Rating</dd>
+</dl>
+
+<form asp-action="DeleteSchool" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Confirmer la suppression</button>
+    <a asp-action="GetAllSchools" class="btn btn-secondary">Annuler</a>
+</form>
